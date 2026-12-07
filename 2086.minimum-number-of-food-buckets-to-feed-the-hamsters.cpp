@@ -11,6 +11,8 @@ using namespace std;
 // @leet start
 class Solution {
 public:
-  int minimumBuckets(string hamsters) {}
+  int minimumBuckets(string hamsters) {
+    // solution
+  }
 };
 // @leet end
