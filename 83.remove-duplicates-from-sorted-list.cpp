@@ -26,9 +26,9 @@ struct ListNode {
 class Solution {
 public:
   ListNode* deleteDuplicates(ListNode* head) {
-    auto* temp = head;
+    if (head == nullptr) return head;
+    auto* temp = head->next;
     auto* prev = head;
-    int count = 0;
     while (temp != nullptr) {
       if (prev->val == temp->val) {
         auto* toDelete = temp;
@@ -38,8 +38,8 @@ public:
         continue;
       }
       temp = temp->next;
+      prev = prev->next;
     }
-    if (count != 0) prev = prev->next;
     return head;
   }
 };

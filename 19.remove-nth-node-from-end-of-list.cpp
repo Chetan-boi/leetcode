@@ -14,7 +14,6 @@ using namespace std;
 using namespace std;
 
 // @leet start
-
 // struct ListNode {
    // int val;
    // ListNode *next;
@@ -27,22 +26,22 @@ class Solution {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
       auto* right = head;
-      for (int i{};i<=n;i++) right = right->next;
+      for (int i{};i<n;i++) right = right->next;
       if (!right) {
         auto* new_head = head->next;
         delete head;
         return new_head;
       }
       auto* left = head;
-      while (right != nullptr) {
+      while (right->next != nullptr) {
         right = right->next;
         left = left->next;
       }
       auto* toRemove = left->next;
-      auto* prev = left;
 
-      prev->next = toRemove->next;
+      left->next = toRemove->next;
       delete toRemove;
+
       return head;
 
     }

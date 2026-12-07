@@ -19,16 +19,15 @@ public:
     int ans = 0;
     size_t left = 0,right = 0;
     unordered_set<char> seen;
-    while (left < s.size() && right < s.size()) {
-      while (!seen.contains(s[right]) && right < s.size()) {
-        seen.insert(s[right]);
-        right++;
-      }
-      while (left < right && seen.contains(s[right])) {
+
+    while (right < s.size()) {
+      while (seen.contains(s[right])) {
         seen.erase(s[left]);
         left++;
       }
-      ans = max(ans,static_cast<int>(right-left));
+      seen.insert(s[right]);
+      ans = max(ans,static_cast<int>(right-left+1));
+      right++;
     }
     return ans;
     }
