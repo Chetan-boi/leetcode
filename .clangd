@@ -1,0 +1,10 @@
+Diagnostics:
+  UnusedIncludes: None
+  ClangTidy:
+    Remove:
+      - misc-unused-parameters
+  Suppress:
+    - "-Wunused-parameter"
+CompileFlags:
+  Add:
+    - "-Wno-unused-parameter"
